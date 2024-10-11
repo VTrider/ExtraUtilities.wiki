@@ -22,6 +22,8 @@ GameObject* GetObj(unsigned int handle)
 Gets the GameObject* for the given handle, useful for debugging
 reverse engineered stuff
 
+## Environment
+
 ```cpp
 VECTOR_3D GetGravity()
 ```
