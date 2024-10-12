@@ -179,6 +179,8 @@ int GetLives()
 void SetLives(int lives)
 ```
 
+## Play Options
+
 ```cpp
 string GetDifficulty()
 ```
