@@ -127,7 +127,7 @@ int GetRadarState()
 void SetRadarState(int state)
 ```
 
-## Camera
+# Camera
 
 ```cpp
 float GetZoomFactor(string camera)
