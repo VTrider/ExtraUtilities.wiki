@@ -1,6 +1,6 @@
 # Functions
 
-This page contains the documentation for all extra utilities functions.
+This page contains documentation for the primary extra utilities functions.
 
 ## Important Misc
 
