@@ -42,7 +42,7 @@ float GetSmartCursorRange()
 Gets the current range of the smart cursor (default 200m).
 
 ```cpp
-float SetSmartCursorRange(float range)
+void SetSmartCursorRange(float range)
 ```
 Sets the current range of the smart cursor.
 
@@ -50,3 +50,151 @@ Sets the current range of the smart cursor.
 float GetReticleAngle()
 ```
 Gets the reticle angle of the local player ranging from -1.0 to 1.0. Aligned with the world not local rotation.
+
+```cpp
+VECTOR_3D GetReticlePos()
+```
+Gets the location on terrain of the player's reticle. 
+
+Must be within smart reticle range, otherwise it will return the last known value.
+
+Additionally, while looking at an object or into the sky it will return the last known value.
+
+```cpp
+void* GetReticleObject()
+```
+Gets the handle of the object under the local user's reticle, as well as the satellite cursor.
+    
+(The object that appears next to "SPACE No Action (object)" in the command interface).
+
+The object must be within smart reticle range in order to be detected.
+
+## Satellite
+
+```cpp
+bool GetSatState()
+```
+
+```cpp
+VECTOR_3D GetSatCursorPos()
+```
+
+```cpp
+VECTOR_3D GetSatCamPos()
+```
+
+```cpp
+VECTOR_3D GetSatClickPos()
+```
+
+```cpp
+float GetSatPanSpeed()
+```
+
+```cpp
+void SetSatPanSpeed(float speed)
+```
+
+```cpp
+float GetMinSatZoom()
+```
+
+```cpp
+void SetMinSatZoom(float zoom)
+```
+
+```cpp
+float GetMaxSatZoom()
+```
+
+```cpp
+void SetMaxSatZoom(float zoom)
+```
+
+```cpp
+float GetSatZoom()
+```
+
+```cpp
+void SetSatZoom(float zoom)
+```
+
+## Radar
+
+```cpp
+int GetRadarState()
+```
+
+```cpp
+void SetRadarState(int state)
+```
+
+## Camera
+
+```cpp
+float GetZoomFactor(string camera)
+```
+
+```cpp
+void SetZoomFactor(float factor, string camera)
+```
+
+```cpp
+float GetMinZoomFactor()
+```
+
+```cpp
+void SetMinZoomFactor(float factor)
+```
+
+```cpp
+float GetMaxZoomFactor()
+```
+
+```cpp
+void SetMaxZoomFactor(float factor)
+```
+
+## IO
+
+```cpp
+bool GetGameKey(string key)
+```
+
+## Misc
+
+```cpp
+long long GetSteam64()
+```
+
+```cpp
+int GetWeaponMask()
+```
+
+```cpp
+int GetLives()
+```
+
+```cpp
+void SetLives(int lives)
+```
+
+```cpp
+string GetDifficulty()
+```
+
+```cpp
+void SetDifficulty(string difficulty)
+```
+
+```cpp
+bool GetAutoLevel()
+```
+
+```cpp
+void SetAutoLevel(bool newAL)
+```
+
+
+
+
