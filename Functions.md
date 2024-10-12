@@ -73,49 +73,99 @@ The object must be within smart reticle range in order to be detected.
 bool GetSatState()
 ```
 
+Gets the satellite state of the local player.
+
+`1` = enabled
+
+`0` = disabled
+
 ```cpp
 VECTOR_3D GetSatCursorPos()
 ```
+
+Gets the current position of the cursor in satellite view.
+
+If satellite is disabled it will return the last known position of the cursor.
 
 ```cpp
 VECTOR_3D GetSatCamPos()
 ```
 
+Gets the current position of the player's camera in satellite view.
+
+The Y coordinate becomes static when you pan the camera, otherwise it follows the player's Y coordinate.
+
 ```cpp
 VECTOR_3D GetSatClickPos()
 ```
+
+Gets the last position the player clicked in satellite view.
+
+Persists after satellite is closed so be sure to handle this case.
 
 ```cpp
 float GetSatPanSpeed()
 ```
 
+Gets the current pan speed of satellite view.
+
+Default = `1250`
+
 ```cpp
 void SetSatPanSpeed(float speed)
 ```
+
+Sets the current pan speed of satellite view.
+
+Default = `1250`
 
 ```cpp
 float GetMinSatZoom()
 ```
 
+Gets the minimum zoom level of satellite view.
+
+Default = `2`
+
 ```cpp
 void SetMinSatZoom(float zoom)
 ```
+
+Sets the minimum zoom level of satellite view.
+
+Default = `2`
 
 ```cpp
 float GetMaxSatZoom()
 ```
 
+Gets the maximum zoom level of satellite view.
+
+Default = `2`
+
 ```cpp
 void SetMaxSatZoom(float zoom)
 ```
+
+Sets the maximum zoom level of satellite view.
+
+Default = `2`
 
 ```cpp
 float GetSatZoom()
 ```
 
+Gets the current zoom level of satellite view.
+
+Default = `4`
+
 ```cpp
 void SetSatZoom(float zoom)
 ```
+
+Sets the current zoom level of satellite view.
+
+Make sure to stay within the boundaries defined by min and max zoom, otherwise it'll cause issues.
 
 # Radar
 
@@ -123,9 +173,15 @@ void SetSatZoom(float zoom)
 int GetRadarState()
 ```
 
+Gets the radar state of the local player.
+
+`1` = radar, `0` = minimap
+
 ```cpp
 void SetRadarState(int state)
 ```
+
+Sets the radar state of the local player.
 
 # Camera
 
