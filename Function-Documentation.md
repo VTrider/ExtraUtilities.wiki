@@ -1,6 +1,6 @@
 This page contains documentation for the primary extra utilities functions.
 
-## Important Misc
+# Important Misc
 
 ```cpp
 void SetAccessMode(int mode)
@@ -20,7 +20,7 @@ GameObject* GetObj(unsigned int handle)
 Gets the GameObject* for the given handle, useful for debugging
 reverse engineered stuff.
 
-## Environment
+# Environment
 
 ```cpp
 VECTOR_3D GetGravity()
@@ -32,7 +32,7 @@ void SetGravity(float x, float y, float z)
 ```
 Sets the current gravity velocity vector. This affects all units owned by the local player.
 
-## Reticle
+# Reticle
 
 ```cpp
 float GetSmartCursorRange()
@@ -67,7 +67,7 @@ Gets the handle of the object under the local user's reticle, as well as the sat
 
 The object must be within smart reticle range in order to be detected.
 
-## Satellite
+# Satellite
 
 ```cpp
 bool GetSatState()
@@ -117,7 +117,7 @@ float GetSatZoom()
 void SetSatZoom(float zoom)
 ```
 
-## Radar
+# Radar
 
 ```cpp
 int GetRadarState()
@@ -153,7 +153,7 @@ float GetMaxZoomFactor()
 void SetMaxZoomFactor(float factor)
 ```
 
-## IO
+# IO
 
 ```cpp
 bool GetGameKey(string key)
@@ -162,7 +162,7 @@ Gets whether or not a key is held.
 
 A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilities/wiki/GetGameKey()-Keycodes).
 
-## Misc
+# Misc
 
 ```cpp
 long long GetSteam64()
@@ -180,7 +180,7 @@ int GetLives()
 void SetLives(int lives)
 ```
 
-## Play Options
+# Play Options
 
 ```cpp
 string GetDifficulty()
