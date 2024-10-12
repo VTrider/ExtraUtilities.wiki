@@ -265,6 +265,8 @@ Note: the display value doesn't update until you lose a life.
 
 # Play Options
 
+Reminder, just because you _can_ change these settings via script doesn't mean you _should_ - these have accessibility implications and forcing TLI off for example can make the game frustrating to play.
+
 ```cpp
 string GetDifficulty()
 ```
