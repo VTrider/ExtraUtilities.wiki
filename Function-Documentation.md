@@ -180,7 +180,7 @@ void SetLives(int lives)
 ```
 
 ```cpp
-std::string GetDifficulty()
+string GetDifficulty()
 ```
 
 ```cpp
@@ -195,6 +195,18 @@ bool GetAutoLevel()
 void SetAutoLevel(bool newAL)
 ```
 
+```cpp
+bool GetTLI()
+```
 
+```cpp
+void SetTLI(bool newTLI)
+```
 
+```cpp
+bool GetReverseMouse()
+```
 
+```cpp
+void SetReverseMouse(bool newMouse)
+```
