@@ -160,6 +160,9 @@ void SetMaxZoomFactor(float factor)
 ```cpp
 bool GetGameKey(string key)
 ```
+Gets whether or not a key is held.
+
+A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilities/wiki/GetGameKey()-Keycodes).
 
 ## Misc
 
