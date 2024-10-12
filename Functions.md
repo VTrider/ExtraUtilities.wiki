@@ -310,3 +310,11 @@ Gets the local player's reverse mouse setting.
 void SetReverseMouse(bool newMouse)
 ```
 Sets the local player's reverse mouse setting.
+
+# Patches
+
+# Function Hooks
+
+```cpp
+
+```
