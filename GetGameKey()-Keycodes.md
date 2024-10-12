@@ -38,7 +38,7 @@ List of valid keycodes for the GetGameKey() function
   - `Y`
   - `Z`
 
-- **Control Keys:**
+- **Modifer & Control Keys:**
   - `ALT`
   - `CAPSLOCK`
   - `CTRL`
