@@ -72,7 +72,6 @@ The object must be within smart reticle range in order to be detected.
 ```cpp
 bool GetSatState()
 ```
-
 Gets the satellite state of the local player.
 
 `1` = enabled
@@ -82,7 +81,6 @@ Gets the satellite state of the local player.
 ```cpp
 VECTOR_3D GetSatCursorPos()
 ```
-
 Gets the current position of the cursor in satellite view.
 
 If satellite is disabled it will return the last known position of the cursor.
@@ -90,7 +88,6 @@ If satellite is disabled it will return the last known position of the cursor.
 ```cpp
 VECTOR_3D GetSatCamPos()
 ```
-
 Gets the current position of the player's camera in satellite view.
 
 The Y coordinate becomes static when you pan the camera, otherwise it follows the player's Y coordinate.
@@ -98,7 +95,6 @@ The Y coordinate becomes static when you pan the camera, otherwise it follows th
 ```cpp
 VECTOR_3D GetSatClickPos()
 ```
-
 Gets the last position the player clicked in satellite view.
 
 Persists after satellite is closed so be sure to handle this case.
@@ -106,7 +102,6 @@ Persists after satellite is closed so be sure to handle this case.
 ```cpp
 float GetSatPanSpeed()
 ```
-
 Gets the current pan speed of satellite view.
 
 Default = `1250`
@@ -146,7 +141,6 @@ Default = `2`
 ```cpp
 void SetMaxSatZoom(float zoom)
 ```
-
 Sets the maximum zoom level of satellite view.
 
 Default = `2`
@@ -154,7 +148,6 @@ Default = `2`
 ```cpp
 float GetSatZoom()
 ```
-
 Gets the current zoom level of satellite view.
 
 Default = `4`
@@ -162,7 +155,6 @@ Default = `4`
 ```cpp
 void SetSatZoom(float zoom)
 ```
-
 Sets the current zoom level of satellite view.
 
 Make sure to stay within the boundaries defined by min and max zoom, otherwise it'll cause issues.
@@ -172,7 +164,6 @@ Make sure to stay within the boundaries defined by min and max zoom, otherwise i
 ```cpp
 int GetRadarState()
 ```
-
 Gets the radar state of the local player.
 
 `1` = radar, `0` = minimap
@@ -188,26 +179,45 @@ Sets the radar state of the local player.
 ```cpp
 float GetZoomFactor(string camera)
 ```
+Gets the zoom factor of the given camera.
+
+Both cameras are tied together except for when you are in third person or freecam, then only the global cam will be active.
+
+`'F'` (first person) or `'G'` (global)
 
 ```cpp
 void SetZoomFactor(float factor, string camera)
 ```
 
+Sets the zoom factor of the given camera.
+
+Note this will override the min/max until the player tries to zoom with -+.
+
+`'F'` (first person) or `'G'` (global)
+
 ```cpp
 float GetMinZoomFactor()
 ```
+
+Gets the minimum zoom factor for all cameras.
 
 ```cpp
 void SetMinZoomFactor(float factor)
 ```
 
+Sets the minimum zoom factor for all cameras.
+
 ```cpp
 float GetMaxZoomFactor()
 ```
 
+Gets the maximum zoom factor for all cameras.
+
 ```cpp
 void SetMaxZoomFactor(float factor)
 ```
+
+Sets the maximum zoom factor for all cameras.
 
 # IO
 
@@ -224,48 +234,77 @@ A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilitie
 long long GetSteam64()
 ```
 
+Gets the Steam 64 ID of the local player.
+
 ```cpp
 int GetWeaponMask()
 ```
+
+Gets the weapon mask for the local user.
+
+Uses a 0-based index (first weapon slot returns 0).
+
+Note this isn't actually the weapon mask, just
+the index of the selected weapon.
+
+This might be updated in the future with a different 
+name or maybe the "real" weapon mask.
 
 ```cpp
 int GetLives()
 ```
 
+Gets your current lives.
+
 ```cpp
 void SetLives(int lives)
 ```
+Sets your current lives.
+
+Note: the display value doesn't update until you lose a life.
 
 # Play Options
 
 ```cpp
 string GetDifficulty()
 ```
+Gets the local player's difficulty setting.
 
 ```cpp
 void SetDifficulty(string difficulty)
 ```
+Sets the local player's difficulty setting.
+
+Note that it won't change what it says in the menu, but it will in fact change in-game. It also won't work in multiplayer where the difficulty is locked to very hard.
+
+Difficulty as it appears in-game, e.g., `"Very Easy"`, `"Medium"`, `"Very Hard"`, etc.
 
 ```cpp
 bool GetAutoLevel()
 ```
+Gets the local player's automatic leveling setting.
 
 ```cpp
 void SetAutoLevel(bool newAL)
 ```
+Sets the local player's automatic leveling setting.
 
 ```cpp
 bool GetTLI()
 ```
+Gets the local player's target lead indicator setting.
 
 ```cpp
 void SetTLI(bool newTLI)
 ```
+Sets the local player's target lead indicator setting.
 
 ```cpp
 bool GetReverseMouse()
 ```
+Gets the local player's reverse mouse setting.
 
 ```cpp
 void SetReverseMouse(bool newMouse)
 ```
+Sets the local player's reverse mouse setting.
