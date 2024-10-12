@@ -180,7 +180,7 @@ void SetLives(int lives)
 ```
 
 ```cpp
-string GetDifficulty()
+std::string GetDifficulty()
 ```
 
 ```cpp
