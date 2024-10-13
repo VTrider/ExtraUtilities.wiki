@@ -315,6 +315,28 @@ Sets the local player's reverse mouse setting.
 
 # Function Hooks
 
-```cpp
+# Filesystem
 
+```cpp
+string GetWorkingDirectory()
 ```
+Returns the absolute path of the Battlezone executable (should be the default game folder).
+
+```cpp
+void MakeDirectory(string name)
+```
+Creates an empty folder at the given location. 
+
+NOTE: Use backslashes for path names.
+
+```cpp
+string FileRead(string fileName)
+```
+Reads the contents of the given file into a single formatted string.
+
+```cpp
+void FileWrite(string fileName, string content)
+```
+Writes the input string into the given file. 
+
+NOTE: Overwrites ALL contents of the file, so save it before if you need to.
