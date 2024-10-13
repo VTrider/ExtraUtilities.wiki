@@ -1,1 +1,8 @@
-# Welcome to the ExtraUtilities wiki!
+# Welcome to the Extra Utilities wiki!
+
+This is a work in progress, be sure to notify me if there's any issues.
+
+## Index:
+* [Function Documentation](https://github.com/VTrider/ExtraUtilities/wiki/Functions)
+
+
