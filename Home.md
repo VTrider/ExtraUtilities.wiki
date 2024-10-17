@@ -2,7 +2,7 @@
 
 This is a work in progress, be sure to notify me if there's any issues.
 
-## Index:
+## Index
 * [Function Documentation](https://github.com/VTrider/ExtraUtilities/wiki/Functions)
 * [Keycodes](https://github.com/VTrider/ExtraUtilities/wiki/GetGameKey()-Keycodes)
 
