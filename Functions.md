@@ -281,6 +281,30 @@ Sets your current lives.
 
 Note: the display value doesn't update until you lose a life.
 
+```cpp
+float GetCoeffMortar()
+```
+Gets the arcing/gravity coefficient of all mortar weapons, higher values will result in more drop, 0 will make them fly completely straight.
+
+Default = `4.9f`
+
+```cpp
+void SetCoeffMortar(float newCoeff)
+```
+Sets the arcing/gravity coefficient of all mortar weapons, higher values will result in more drop, 0 will make them fly completely straight.
+
+Default = `4.9f`
+
+```cpp
+bool GetPlayerWeaponMask(int hardpoint)
+```
+Gets whether or not the player has the given hardpoint selected.
+
+```cpp
+void SetPlayerWeaponMask(int hardpoint, bool setting)
+```
+Selects (true) or deselects (false) the given hardpoint.
+
 # Play Options
 
 Reminder, just because you _can_ change these settings via script doesn't mean you _should_ - these have accessibility implications and forcing TLI off for example can make the game frustrating to play.
