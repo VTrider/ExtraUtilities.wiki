@@ -32,6 +32,17 @@ void SetGravity(float x, float y, float z)
 ```
 Sets the current gravity velocity vector. This affects all units owned by the local player.
 
+```cpp
+Fog GetFog()
+```
+Gets the color, start, and end points of the map fog. See [Fog struct](https://github.com/VTrider/ExtraUtilities/wiki/Structs) for more info.
+
+```cpp
+void SetFog(float r, float g, float b, float start, float ending)
+```
+
+Sets the color, start, and end points of the map fog.
+
 # Reticle
 
 ```cpp
@@ -47,6 +58,8 @@ Sets the current range of the smart cursor.
 ```cpp
 float GetReticleAngle()
 ```
+**DEPRECATED WILL BE REMOVED IN V1 IN FAVOR OF GetReticleMatrix()**
+
 Gets the reticle angle of the local player ranging from -1.0 to 1.0. Aligned with the world not local rotation.
 
 ```cpp
@@ -66,6 +79,11 @@ Gets the handle of the object under the local user's reticle, as well as the sat
 (The object that appears next to "SPACE No Action (object)" in the command interface).
 
 The object must be within smart reticle range in order to be detected.
+
+```cpp
+MAT_3D GetReticleMatrix()
+```
+Gets the transform matrix of the reticle.
 
 # Satellite
 
