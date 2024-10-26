@@ -2,7 +2,7 @@ This page contains documentation for structs. They correspond 1:1 with the table
 
 ***
 
-### Fog
+# Fog
 
 ```cpp
 struct Fog
