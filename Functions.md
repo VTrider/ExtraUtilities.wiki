@@ -355,6 +355,28 @@ Sets the local player's reverse mouse setting.
 
 # Patches
 
+```cpp
+float GetScrapMultiplier()
+```
+Gets the current scrap multiplier.
+Default in singleplayer = `1.0f`, multiplayer = `2.0f`
+
+```cpp
+void SetScrapMultiplier(float multiplier)
+```
+Sets the current scrap multiplier. Can take a float argument, scrap is rounded to the nearest whole number.
+
+```cpp
+bool GetGlobalTurbo()
+```
+Gets whether or not global turbo mode is enabled.
+Default = `false`
+
+```cpp
+void SetGlobalTurbo(bool newTurbo)
+```
+Sets the global turbo mode, applies for both straight lines and pathing. (zero overhead - it's written in machine code!)
+
 # Function Hooks
 
 # Filesystem
