@@ -124,7 +124,7 @@ void SetShotConvergence(bool enabled)
 ```
 Sets the hovercraft shot convergence patch true or false (default false).
 
-# Play Options
+# Play Option
 
 Reminder, just because you _can_ change these settings via script doesn't mean you _should_ - these have accessibility implications and forcing TLI off for example can make the game frustrating to play.
 
