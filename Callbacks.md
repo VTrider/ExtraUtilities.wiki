@@ -1,4 +1,4 @@
-This page contains documentation for the callback functions.
+This page contains documentation for the callback functions. Use them the same way you'd use CreateObject()/AddPlayer() etc, define the body in your script to utilize the values.
 
 ***
 
