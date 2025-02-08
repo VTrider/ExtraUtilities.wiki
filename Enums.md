@@ -1,6 +1,6 @@
 This page details the provided enums with Extra Utilities (symbolic constants to be used with certain functions to make the code clearer)
 
-### Difficulty
+# Difficulty
 
 ```lua
 exu.DIFFICULTY = {
@@ -12,7 +12,7 @@ exu.DIFFICULTY = {
 }
 ```
 
-### Radar
+# Radar
 
 ```lua
 exu.RADAR= {
@@ -21,7 +21,7 @@ exu.RADAR= {
 }
 ```
 
-### Satellite
+# Satellite
 
 ```lua
 exu.SATELLITE = {
