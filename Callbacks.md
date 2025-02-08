@@ -2,7 +2,9 @@ This page contains documentation for the callback functions.
 
 ***
 
+# BulletHit
+
 ```lua
-function exu_callback.BulletHit(ordnanceODF: string, hitHandle: handle, hitPos: VECTOR_3D) end
+function exu.BulletHit(ordnanceODF: string, hitHandle: handle, hitPos: VECTOR_3D) end
 ```
 This function is called every time Bullet::Hit is called internally, use it to capture the odf of the ordnance, the handle of the target that was hit (if it exists), and the position that was hit. It does not capture bouncing ordnance like MDM mortars and splinters (though it will capture an MDM impacting a ship and the splinter spinner shots), as well as explosion damage. Untested in multiplayer.
