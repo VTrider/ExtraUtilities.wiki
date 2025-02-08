@@ -1,24 +1,21 @@
 This page contains documentation for the primary extra utilities functions.
 
-# Important Misc
+# Control Panel
 
 ```cpp
-void SetAccessMode(int mode)
+void SelectAdd(int handle) 
 ```
-
-Sets the method for accessing the game's memory, valid
-options:
-
-* 0: (direct access - blazing fast but potentially unstable)
-* 1: (windows api - much slower but potentially more stable)
-
-Default is 0 (direct access).
+Adds the given unit to the local player's selection.
 
 ```cpp
-GameObject* GetObj(unsigned int handle)
+void SelectNone()
 ```
-Gets the GameObject* for the given handle, useful for debugging
-reverse engineered stuff.
+Clears the local player's selection (equivalent to pressing tab with stock keybinds).
+
+```cpp
+void SelectOne(int handle)
+```
+Sets the local player's selection to the given handle and de-selects everything else.
 
 # Environment
 
@@ -32,35 +29,172 @@ void SetGravity(float x, float y, float z)
 ```
 Sets the current gravity velocity vector. This affects all units owned by the local player.
 
-```cpp
-Fog GetFog()
-```
-Gets the color, start, and end points of the map fog. See [Fog struct](https://github.com/VTrider/ExtraUtilities/wiki/Structs) for more info.
+# GameObject
 
 ```cpp
-void SetFog(float r, float g, float b, float start, float ending)
+int GetHandle(GameObject* obj)
 ```
+Converts a GameObject* into a handle that can be used in lua.
 
-Sets the color, start, and end points of the map fog.
+```cpp
+GameObject* GetObj(int handle)
+```
+Converts a handle into a GameObject* that can be used in patching and debugging.
+
+```cpp
+void SetAsUser(int handle)
+```
+Sets the local player's user ship to the given handle.
+
+```cpp
+float GetRadarRange(int handle)
+```
+Gets the radar range of the given object (if it has a radar).
+
+```cpp
+void SetRadarRange(int handle, float range)
+```
+Sets the radar range of the given object.
+
+```cpp
+float GetRadarPeriod(int handle)
+```
+Gets the radar scan period for the given object (if it has a radar).
+
+```cpp
+void SetRadarPeriod(int handle, float period)
+```
+Sets the radar scsan period for the given object.
+
+```cpp
+float GetVelocJam(int handle)
+```
+Gets the velocjam value for the given object (in m/s).
+
+```cpp
+void SetVelocJam(int handle)
+```
+Sets the velocjam value for the given object.
+
+# Multiplayer
+
+```cpp
+int GetLives()
+```
+Gets the local player's live count.
+
+```cpp
+void SetLives(int lives)
+```
+Sets the local player's live count (does not update the scoreboard until a live is lost).
+
+# Ordnance
+
+```cpp
+float GetCoeffBallistic()
+```
+Gets the global ballistic coefficient (how much mortars drop, default 4.9f).
+
+```cpp
+void SetCoeffBallistic(coeff)
+```
+Sets the global ballistic coefficient.
+
+# OS
+
+```cpp
+void MessageBox(string message)
+```
+Displays an application modal windows message box with the given message, useful for debugging.
+
+```cpp
+int, int GetScreenResolution()
+```
+Gets the screen resolution for the local user. First value in the multi-return is the width in pixels, second is the height.
+
+# Patches
+
+```cpp
+bool GetShotConvergence()
+```
+Returns whether or not the hovercraft shot convergence patch is enabled.
+
+```cpp
+void SetShotConvergence(bool enabled)
+```
+Sets the hovercraft shot convergence patch true or false (default false).
+
+# Play Options
+
+Reminder, just because you _can_ change these settings via script doesn't mean you _should_ - these have accessibility implications and forcing TLI off for example can make the game frustrating to play.
+
+```cpp
+int GetDifficulty()
+```
+Gets the local player's difficulty setting.
+
+```cpp
+void SetDifficulty(int difficulty)
+```
+Sets the local player's difficulty setting. See the difficulty enum for options.
+
+Note that it won't change what it says in the menu, but it will in fact change in-game. It also won't work in multiplayer where the difficulty is locked to very hard.
+
+```cpp
+bool GetAutoLevel()
+```
+Gets the local player's automatic leveling setting.
+
+```cpp
+void SetAutoLevel(bool newAL)
+```
+Sets the local player's automatic leveling setting.
+
+```cpp
+bool GetTLI()
+```
+Gets the local player's target lead indicator setting.
+
+```cpp
+void SetTLI(bool newTLI)
+```
+Sets the local player's target lead indicator setting.
+
+```cpp
+bool GetReverseMouse()
+```
+Gets the local player's reverse mouse setting.
+
+```cpp
+void SetReverseMouse(bool newMouse)
+```
+Sets the local player's reverse mouse setting.
+
+# Radar
+
+```cpp
+int GetRadarState()
+```
+Gets the state of the radar. Additional enum provided for constants.
+0 = minimap
+1 = radar
+
+```cpp
+void SetRadarState(int state)
+```
+Sets the current radar state.
 
 # Reticle
 
 ```cpp
-float GetSmartCursorRange()
+float GetReticleRange()
 ```
 Gets the current range of the smart cursor (default 200m).
 
 ```cpp
-void SetSmartCursorRange(float range)
+void SetReticleRange(float range)
 ```
 Sets the current range of the smart cursor.
-
-```cpp
-float GetReticleAngle()
-```
-**DEPRECATED WILL BE REMOVED IN V1 IN FAVOR OF GetReticleMatrix()**
-
-Gets the reticle angle of the local player ranging from -1.0 to 1.0. Aligned with the world not local rotation.
 
 ```cpp
 VECTOR_3D GetReticlePos()
@@ -90,7 +224,7 @@ Gets the transform matrix of the reticle.
 ```cpp
 bool GetSatState()
 ```
-Gets the satellite state of the local player.
+Gets the satellite state of the local player. State enum provided.
 
 `1` = enabled
 
@@ -177,21 +311,6 @@ Sets the current zoom level of satellite view.
 
 Make sure to stay within the boundaries defined by min and max zoom, otherwise it'll cause issues.
 
-# Radar
-
-```cpp
-int GetRadarState()
-```
-Gets the radar state of the local player.
-
-`1` = radar, `0` = minimap
-
-```cpp
-void SetRadarState(int state)
-```
-
-Sets the radar state of the local player.
-
 # Camera
 
 ```cpp
@@ -236,6 +355,8 @@ void SetMaxZoomFactor(float factor)
 ```
 
 Sets the maximum zoom factor for all cameras.
+
+# UNSUPPORTED BEYOND THIS WORK IN PROGRESS
 
 # IO
 
@@ -305,53 +426,6 @@ void SetPlayerWeaponMask(int hardpoint, bool setting)
 ```
 Selects (true) or deselects (false) the given hardpoint.
 
-# Play Options
-
-Reminder, just because you _can_ change these settings via script doesn't mean you _should_ - these have accessibility implications and forcing TLI off for example can make the game frustrating to play.
-
-```cpp
-string GetDifficulty()
-```
-Gets the local player's difficulty setting.
-
-```cpp
-void SetDifficulty(string difficulty)
-```
-Sets the local player's difficulty setting.
-
-Note that it won't change what it says in the menu, but it will in fact change in-game. It also won't work in multiplayer where the difficulty is locked to very hard.
-
-Difficulty as it appears in-game, e.g., `"Very Easy"`, `"Medium"`, `"Very Hard"`, etc.
-
-```cpp
-bool GetAutoLevel()
-```
-Gets the local player's automatic leveling setting.
-
-```cpp
-void SetAutoLevel(bool newAL)
-```
-Sets the local player's automatic leveling setting.
-
-```cpp
-bool GetTLI()
-```
-Gets the local player's target lead indicator setting.
-
-```cpp
-void SetTLI(bool newTLI)
-```
-Sets the local player's target lead indicator setting.
-
-```cpp
-bool GetReverseMouse()
-```
-Gets the local player's reverse mouse setting.
-
-```cpp
-void SetReverseMouse(bool newMouse)
-```
-Sets the local player's reverse mouse setting.
 
 # Patches
 
