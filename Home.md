@@ -7,5 +7,6 @@ This is a work in progress, be sure to notify me if there's any issues.
 * [Callback Documentation](https://github.com/VTrider/ExtraUtilities/wiki/Callbacks)
 * [Keycodes](https://github.com/VTrider/ExtraUtilities/wiki/GetGameKey()-Keycodes)
 * [Structs](https://github.com/VTrider/ExtraUtilities/wiki/Structs)
+* [Enums](https://github.com/VTrider/ExtraUtilities/wiki/Enums)
 
 
