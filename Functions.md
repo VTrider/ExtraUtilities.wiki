@@ -136,7 +136,7 @@ Gets the local player's difficulty setting.
 ```cpp
 void SetDifficulty(int difficulty)
 ```
-Sets the local player's difficulty setting. See the difficulty enum for options.
+Sets the local player's difficulty setting. See the [difficulty enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
 
 Note that it won't change what it says in the menu, but it will in fact change in-game. It also won't work in multiplayer where the difficulty is locked to very hard.
 
@@ -175,7 +175,7 @@ Sets the local player's reverse mouse setting.
 ```cpp
 int GetRadarState()
 ```
-Gets the state of the radar. Additional enum provided for constants.
+Gets the state of the radar. See the [radar enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
 0 = minimap
 1 = radar
 
@@ -224,8 +224,7 @@ Gets the transform matrix of the reticle.
 ```cpp
 bool GetSatState()
 ```
-Gets the satellite state of the local player. State enum provided.
-
+Gets the satellite state of the local player. See the [satellite enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
 `1` = enabled
 
 `0` = disabled
