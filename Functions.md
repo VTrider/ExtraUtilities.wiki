@@ -389,32 +389,6 @@ the index of the selected weapon.
 This might be updated in the future with a different 
 name or maybe the "real" weapon mask.
 
-```cpp
-int GetLives()
-```
-
-Gets your current lives.
-
-```cpp
-void SetLives(int lives)
-```
-Sets your current lives.
-
-Note: the display value doesn't update until you lose a life.
-
-```cpp
-float GetCoeffMortar()
-```
-Gets the arcing/gravity coefficient of all mortar weapons, higher values will result in more drop, 0 will make them fly completely straight.
-
-Default = `4.9f`
-
-```cpp
-void SetCoeffMortar(float newCoeff)
-```
-Sets the arcing/gravity coefficient of all mortar weapons, higher values will result in more drop, 0 will make them fly completely straight.
-
-Default = `4.9f`
 
 ```cpp
 bool GetPlayerWeaponMask(int hardpoint)
@@ -450,31 +424,3 @@ Default = `false`
 void SetGlobalTurbo(bool newTurbo)
 ```
 Sets the global turbo mode, applies for both straight lines and pathing. (zero overhead - it's written in machine code!)
-
-# Function Hooks
-
-# Filesystem
-
-```cpp
-string GetWorkingDirectory()
-```
-Returns the absolute path of the Battlezone executable (should be the default game folder).
-
-```cpp
-void MakeDirectory(string name)
-```
-Creates an empty folder at the given location. 
-
-NOTE: Use backslashes for path names.
-
-```cpp
-string FileRead(string fileName)
-```
-Reads the contents of the given file into a single formatted string.
-
-```cpp
-void FileWrite(string fileName, string content)
-```
-Writes the input string into the given file. 
-
-NOTE: Overwrites ALL contents of the file, so save it before if you need to.
