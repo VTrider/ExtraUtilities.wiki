@@ -124,6 +124,16 @@ void SetShotConvergence(bool enabled)
 ```
 Sets the hovercraft shot convergence patch true or false (default false).
 
+```cpp
+bool GetGlobalTurbo()
+```
+Gets whether or not the global turbo mode patch is enabled (default false).
+
+```cpp
+bool SetGlobalTurbo(bool state)
+```
+Sets the state of the global turbo mode patch.
+
 # Play Option
 
 Reminder, just because you _can_ change these settings via script doesn't mean you _should_ - these have accessibility implications and forcing TLI off for example can make the game frustrating to play.
