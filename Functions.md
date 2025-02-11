@@ -159,7 +159,7 @@ bool GetGlobalTurbo()
 Gets whether or not the global turbo mode patch is enabled (default false).
 
 ```cpp
-bool SetGlobalTurbo(bool state)
+void SetGlobalTurbo(bool state)
 ```
 Sets the state of the global turbo mode patch.
 
