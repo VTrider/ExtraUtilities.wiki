@@ -4,14 +4,12 @@ This page contains documentation for structs. They correspond 1:1 with the table
 
 # Fog
 
-```cpp
-struct Fog
-{
-	float r;
-	float g;
-	float b;
-	std::uint8_t padding[4];
-	float start;
-	float ending;
-};
+```lua
+Fog = {
+r = 0.0,
+g = 0.0,
+b = 0.0,
+start = 0.0,
+ending = 0.0
+}
 ```
