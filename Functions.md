@@ -329,14 +329,14 @@ float GetMaxSatZoom()
 
 Gets the maximum zoom level of satellite view.
 
-Default = `2`
+Default = `8`
 
 ```cpp
 void SetMaxSatZoom(float zoom)
 ```
 Sets the maximum zoom level of satellite view.
 
-Default = `2`
+Default = `8`
 
 ```cpp
 float GetSatZoom()
