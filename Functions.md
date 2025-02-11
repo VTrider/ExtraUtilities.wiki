@@ -29,6 +29,26 @@ void SetGravity(float x, float y, float z)
 ```
 Sets the current gravity velocity vector. This affects all units owned by the local player.
 
+```cpp
+Fog GetFog()
+```
+Returns a table with the current map [fog parameters.](https://github.com/VTrider/ExtraUtilities/wiki/Structs#fog)
+
+```cpp
+void SetFog(float r, float g, float b, float start, float ending)
+```
+Sets the current map fog parameters.
+
+```cpp
+Color GetSunAmbient()
+```
+Returns a table with the current [sun ambient parameters.](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color)
+
+```cpp
+void SetSunAmbient(float r, float g, float b)
+```
+Sets the current map sun ambient parameters.
+
 # GameObject
 
 ```cpp
