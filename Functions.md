@@ -26,8 +26,9 @@ Gets the current value of the gravity velocity vector.
 
 ```cpp
 void SetGravity(float x, float y, float z)
+void SetGravity(VECTOR_3D v)
 ```
-Sets the current gravity velocity vector. This affects all units owned by the local player.
+Sets the current gravity velocity vector. This affects all units owned by the local player. Can take either three number parameters or a bz vector userdata.
 
 ```cpp
 Fog GetFog()
