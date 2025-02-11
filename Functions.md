@@ -76,6 +76,15 @@ void SetVelocJam(int handle)
 ```
 Sets the velocjam value for the given object.
 
+# IO
+
+```cpp
+bool GetGameKey(string key)
+```
+Gets whether or not a key is held.
+
+A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilities/wiki/GetGameKey()-Keycodes).
+
 # Multiplayer
 
 ```cpp
@@ -320,6 +329,42 @@ Sets the current zoom level of satellite view.
 
 Make sure to stay within the boundaries defined by min and max zoom, otherwise it'll cause issues.
 
+# Steam
+
+```cpp
+string GetSteam64()
+```
+Gets the Steam 64 ID of the local player.
+
+# Sound Options
+
+```cpp
+int GetMusicVolume()
+```
+Gets the value of the music slider from 0-10.
+
+```cpp
+GetEffectsVolume()
+```
+Gets the value of the effects slider from 0-10.
+
+```cpp
+SetEffectsVolume()
+```
+Sets the value of the effects slider from 0-10.
+
+```cpp
+GetVoiceVolume()
+```
+Gets the value of the voice slider from 0-10.
+
+```cpp
+SetVoiceVolume()
+```
+Sets the value of the voice slider from 0-10.
+
+# UNSUPPORTED BEYOND THIS WORK IN PROGRESS
+
 # Camera
 
 ```cpp
@@ -365,71 +410,5 @@ void SetMaxZoomFactor(float factor)
 
 Sets the maximum zoom factor for all cameras.
 
-# UNSUPPORTED BEYOND THIS WORK IN PROGRESS
-
-# IO
-
-```cpp
-bool GetGameKey(string key)
-```
-Gets whether or not a key is held.
-
-A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilities/wiki/GetGameKey()-Keycodes).
-
-# Misc
-
-```cpp
-long long GetSteam64()
-```
-
-Gets the Steam 64 ID of the local player.
-
-```cpp
-int GetWeaponMask()
-```
-
-Gets the weapon mask for the local user.
-
-Uses a 0-based index (first weapon slot returns 0).
-
-Note this isn't actually the weapon mask, just
-the index of the selected weapon.
-
-This might be updated in the future with a different 
-name or maybe the "real" weapon mask.
 
 
-```cpp
-bool GetPlayerWeaponMask(int hardpoint)
-```
-Gets whether or not the player has the given hardpoint selected.
-
-```cpp
-void SetPlayerWeaponMask(int hardpoint, bool setting)
-```
-Selects (true) or deselects (false) the given hardpoint.
-
-
-# Patches
-
-```cpp
-float GetScrapMultiplier()
-```
-Gets the current scrap multiplier.
-Default in singleplayer = `1.0f`, multiplayer = `2.0f`
-
-```cpp
-void SetScrapMultiplier(float multiplier)
-```
-Sets the current scrap multiplier. Can take a float argument, scrap is rounded to the nearest whole number.
-
-```cpp
-bool GetGlobalTurbo()
-```
-Gets whether or not global turbo mode is enabled.
-Default = `false`
-
-```cpp
-void SetGlobalTurbo(bool newTurbo)
-```
-Sets the global turbo mode, applies for both straight lines and pathing. (zero overhead - it's written in machine code!)
