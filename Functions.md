@@ -267,6 +267,7 @@ Gets the transform matrix of the reticle.
 bool GetSatState()
 ```
 Gets the satellite state of the local player. See the [satellite enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
+
 `1` = enabled
 
 `0` = disabled
