@@ -1,5 +1,18 @@
 This page details the provided enums with Extra Utilities (symbolic constants to be used with certain functions to make the code clearer)
 
+# Defaults
+
+```lua
+exu.DEFAULTS = {
+    COEFF_BALLISTIC = 4.9,
+    GRAVITY_VECTOR = SetVector(0, -9.8, 0),
+    RETICLE_RANGE = 200,
+    SAT_MAX_ZOOM = 8,
+    SAT_MIN_ZOOM = 2,
+    SAT_PAN_SPEED = 1250
+}
+```
+
 # Difficulty
 
 ```lua
