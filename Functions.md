@@ -364,22 +364,22 @@ int GetMusicVolume()
 Gets the value of the music slider from 0-10.
 
 ```cpp
-GetEffectsVolume()
+int GetEffectsVolume()
 ```
 Gets the value of the effects slider from 0-10.
 
 ```cpp
-SetEffectsVolume()
+void SetEffectsVolume(int volume)
 ```
 Sets the value of the effects slider from 0-10.
 
 ```cpp
-GetVoiceVolume()
+int GetVoiceVolume()
 ```
 Gets the value of the voice slider from 0-10.
 
 ```cpp
-SetVoiceVolume()
+void SetVoiceVolume(int volume)
 ```
 Sets the value of the voice slider from 0-10.
 
