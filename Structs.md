@@ -1,4 +1,4 @@
-This page contains documentation for structs. They correspond 1:1 with the tables in lua, except for padding if it exists.
+This page contains documentation for structs, returned as tables from lua functions.
 
 ***
 
