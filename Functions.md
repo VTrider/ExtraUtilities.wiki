@@ -113,12 +113,12 @@ A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilitie
 ```cpp
 int GetLives()
 ```
-Gets the local player's live count.
+Gets the local player's life count.
 
 ```cpp
 void SetLives(int lives)
 ```
-Sets the local player's live count (does not update the scoreboard until a live is lost).
+Sets the local player's life count.
 
 # Ordnance
 
