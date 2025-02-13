@@ -25,6 +25,22 @@ exu.DIFFICULTY = {
 }
 ```
 
+# Ogre
+```lua
+exu.OGRE = {
+    HEADLIGHT_COLOR = {
+        R = 1.0,
+        G = 1.0,
+        B = 1.0
+    },
+    HEADLIGHT_RANGE = {
+        INNER_ANGLE = 0.1745,
+        OUTER_ANGLE = 0.3490,
+        FALLOFF = 1.0
+    }
+}
+```
+
 # Radar
 
 ```lua
