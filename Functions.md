@@ -29,6 +29,7 @@ function GetGravity() -> vector
 Gets the current value of the gravity velocity vector.
 
 ```lua
+function SetGravity(x: number, y: number, z: number) -> nil
 function SetGravity(v: vector) -> nil
 ```
 Sets the current gravity velocity vector. This affects all units owned by the local player. Can take either three number parameters or a bz vector userdata.
