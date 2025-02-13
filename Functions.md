@@ -116,6 +116,11 @@ function SetHeadlightRange(h: handle, innerAngle: number, outerAngle: number, fa
 Sets the range parameters of the headlight of the given object (if it exists). From the [Ogre documentation](https://ogrecave.github.io/ogre/api/13/class_ogre_1_1_light.html#a8ef06bd9c2e7113461c50c83c5f09fe9): "Sets the range of a spotlight, i.e.
 the angle of the inner and outer cones and the rate of falloff between them." 1.0 falloff is linear, <0 is slower and >0 is faster. Angles measured in radians.
 
+```lua
+function SetHeadlightVisible(visible: bool) -> nil
+```
+Sets whether or not a headlight is visible or hidden.
+
 # IO
 
 ```lua
