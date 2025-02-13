@@ -1,5 +1,24 @@
 This page details the provided enums with Extra Utilities (symbolic constants to be used with certain functions to make the code clearer)
 
+# Camera
+
+```lua
+exu.CAMERA = {
+    COCKPIT = 1, -- F1
+    NO_COCKPIT = 2, -- F2
+    CHASE = 4, -- F3
+    ORBIT = 5, -- F4
+    NO_HUD = 3, -- F5
+    EDITOR = 6, -- F9
+    CHEAT_SATELLITE = 7, -- F10
+    FREECAM = 9, -- F11
+
+    TOGGLE_SATELLITE = 8, -- this code is used when satellite is activated with the 9 key
+    TERRAIN_EDIT = 0x2A, -- CTRL+E
+}
+
+```
+
 # Defaults
 
 ```lua
