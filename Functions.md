@@ -1,108 +1,125 @@
 This page contains documentation for the primary extra utilities functions.
 
+Key:
+```
+function ExampleFunction(parameter: [param type]) -> [return type]
+```
 # Control Panel
 
-```cpp
-void SelectAdd(int handle) 
+```lua
+function SelectAdd(h: handle) -> nil
 ```
 Adds the given unit to the local player's selection.
 
-```cpp
-void SelectNone()
+```lua
+function SelectNone() -> nil
 ```
 Clears the local player's selection (equivalent to pressing tab with stock keybinds).
 
-```cpp
-void SelectOne(int handle)
+```lua
+function SelectOne(h: handle) -> nil
 ```
 Sets the local player's selection to the given handle and de-selects everything else.
 
 # Environment
 
-```cpp
-VECTOR_3D GetGravity()
+```lua
+function GetGravity() -> vector
 ```
 Gets the current value of the gravity velocity vector.
 
-```cpp
-void SetGravity(float x, float y, float z)
-```
-```cpp
-void SetGravity(VECTOR_3D v)
+```lua
+function SetGravity(v: vector) -> nil
 ```
 Sets the current gravity velocity vector. This affects all units owned by the local player. Can take either three number parameters or a bz vector userdata.
 
-```cpp
-Fog GetFog()
+```lua
+function GetFog() -> Fog
 ```
 Returns a table with the current map [fog parameters.](https://github.com/VTrider/ExtraUtilities/wiki/Structs#fog)
 
-```cpp
-void SetFog(float r, float g, float b, float start, float ending)
+```lua
+function SetFog(r: number, g: number, b: number, start: number, ending: number) -> nil
 ```
 Sets the current map fog parameters.
 
-```cpp
-Color GetSunAmbient()
+```lua
+function GetSunAmbient() -> Color
 ```
 Returns a table with the current [sun ambient parameters.](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color)
 
-```cpp
-void SetSunAmbient(float r, float g, float b)
+```lua
+function SetSunAmbient(r: number, g: number, b: number) -> nil
 ```
 Sets the current map sun ambient parameters.
 
 # GameObject
 
-```cpp
-int GetHandle(GameObject* obj)
+```lua
+function GetHandle(obj: GameObject*) -> int
 ```
 Converts a GameObject* into a handle that can be used in lua.
 
-```cpp
-GameObject* GetObj(int handle)
+```lua
+function GetObj(h: handle) -> GameObject*
 ```
 Converts a handle into a GameObject* that can be used in patching and debugging.
 
-```cpp
-void SetAsUser(int handle)
+```lua
+function SetAsUser(h: handle) -> nil
 ```
 Sets the local player's user ship to the given handle.
 
-```cpp
-float GetRadarRange(int handle)
+```lua
+function GetRadarRange(h: handle) -> number
 ```
 Gets the radar range of the given object (if it has a radar).
 
-```cpp
-void SetRadarRange(int handle, float range)
+```lua
+function SetRadarRange(h: handle, range: number) -> nil
 ```
 Sets the radar range of the given object.
 
-```cpp
-float GetRadarPeriod(int handle)
+```lua
+function GetRadarPeriod(h: handle) -> number
 ```
 Gets the radar scan period for the given object (if it has a radar).
 
-```cpp
-void SetRadarPeriod(int handle, float period)
+```lua
+function SetRadarPeriod(h: handle, period: number) -> nil
 ```
-Sets the radar scsan period for the given object.
+Sets the radar scan period for the given object.
 
-```cpp
-float GetVelocJam(int handle)
+```lua
+function GetVelocJam(h: handle) -> number
 ```
 Gets the velocjam value for the given object (in m/s).
 
-```cpp
-void SetVelocJam(int handle)
+```lua
+function SetVelocJam(h: handle) -> nil
 ```
 Sets the velocjam value for the given object.
 
+```lua
+function SetHeadlightDiffuse(h: handle, r: number, g: number, b: number) -> nil
+```
+Sets the diffuse color of the headlight of the given object (if it exists).
+
+```lua
+function SetHeadlightSpecular(h: handle, r: number, g: number, b: number) -> nil
+```
+Sets the specular color of the headlight of the given object (if it exists).
+
+```lua
+function SetHeadlightRange(h: handle, innerAngle: number, outerAngle: number, falloff: number) -> nil
+```
+Sets the range parameters of the headlight of the given object (if it exists). From Ogre documentation: "Sets the range of a spotlight, i.e.
+the angle of the inner and outer cones and the rate of falloff between them." 1.0 falloff is linear, <0 is slower and >0 is faster. Angles measured in radians.
+
 # IO
 
-```cpp
-bool GetGameKey(string key)
+```lua
+function GetGameKey(key: string) -> bool
 ```
 Gets whether or not a key is held.
 
@@ -110,59 +127,59 @@ A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilitie
 
 # Multiplayer
 
-```cpp
-int GetLives()
+```lua
+function GetLives() -> number
 ```
 Gets the local player's life count.
 
-```cpp
-void SetLives(int lives)
+```lua
+function SetLives(lives: number) -> nil
 ```
 Sets the local player's life count.
 
 # Ordnance
 
-```cpp
-float GetCoeffBallistic()
+```lua
+function GetCoeffBallistic() -> number
 ```
 Gets the global ballistic coefficient (how much mortars drop, default 4.9f).
 
-```cpp
-void SetCoeffBallistic(coeff)
+```lua
+function SetCoeffBallistic(coeff: number) -> nil
 ```
 Sets the global ballistic coefficient.
 
 # OS
 
-```cpp
-void MessageBox(string message)
+```lua
+function MessageBox(message: string) -> nil
 ```
 Displays an application modal windows message box with the given message, useful for debugging.
 
-```cpp
-int, int GetScreenResolution()
+```lua
+function GetScreenResolution() -> number, number
 ```
 Gets the screen resolution for the local user. First value in the multi-return is the width in pixels, second is the height.
 
 # Patches
 
-```cpp
-bool GetShotConvergence()
+```lua
+function GetShotConvergence() -> bool
 ```
 Returns whether or not the hovercraft shot convergence patch is enabled.
 
-```cpp
-void SetShotConvergence(bool enabled)
+```lua
+function SetShotConvergence(enabled: bool) -> nil
 ```
 Sets the hovercraft shot convergence patch true or false (default false).
 
-```cpp
-bool GetGlobalTurbo()
+```lua
+function GetGlobalTurbo() -> bool
 ```
 Gets whether or not the global turbo mode patch is enabled (default false).
 
-```cpp
-void SetGlobalTurbo(bool enabled)
+```lua
+function SetGlobalTurbo(state: bool) -> nil
 ```
 Sets the state of the global turbo mode patch.
 
@@ -170,76 +187,76 @@ Sets the state of the global turbo mode patch.
 
 Reminder, just because you _can_ change these settings via script doesn't mean you _should_ - these have accessibility implications and forcing TLI off for example can make the game frustrating to play.
 
-```cpp
-int GetDifficulty()
+```lua
+function GetDifficulty() -> number
 ```
 Gets the local player's difficulty setting.
 
-```cpp
-void SetDifficulty(int difficulty)
+```lua
+function SetDifficulty(difficulty: number) -> nil
 ```
 Sets the local player's difficulty setting. See the [difficulty enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
 
 Note that it won't change what it says in the menu, but it will in fact change in-game. It also won't work in multiplayer where the difficulty is locked to very hard.
 
-```cpp
-bool GetAutoLevel()
+```lua
+function GetAutoLevel() -> bool
 ```
 Gets the local player's automatic leveling setting.
 
-```cpp
-void SetAutoLevel(bool newAL)
+```lua
+function SetAutoLevel(newAL: bool) -> nil
 ```
 Sets the local player's automatic leveling setting.
 
-```cpp
-bool GetTLI()
+```lua
+function GetTLI() -> bool
 ```
 Gets the local player's target lead indicator setting.
 
-```cpp
-void SetTLI(bool newTLI)
+```lua
+function SetTLI(newTLI: bool) -> nil
 ```
 Sets the local player's target lead indicator setting.
 
-```cpp
-bool GetReverseMouse()
+```lua
+function GetReverseMouse() -> bool
 ```
 Gets the local player's reverse mouse setting.
 
-```cpp
-void SetReverseMouse(bool newMouse)
+```lua
+function SetReverseMouse(newMouse: bool) -> nil
 ```
 Sets the local player's reverse mouse setting.
 
 # Radar
 
-```cpp
-int GetRadarState()
+```lua
+function GetRadarState() -> number
 ```
 Gets the state of the radar. See the [radar enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
 0 = minimap
 1 = radar
 
-```cpp
-void SetRadarState(int state)
+```lua
+function SetRadarState(state: number) -> nil
 ```
 Sets the current radar state.
 
 # Reticle
 
-```cpp
-float GetReticleRange()
+```lua
+function GetReticleRange() -> float
 ```
 Gets the current range of the smart cursor (default 200m).
 
-```cpp
-void SetReticleRange(float range)
+```lua
+function SetReticleRange(range: number) -> nil
 ```
 Sets the current range of the smart cursor.
 
 ```cpp
-VECTOR_3D GetReticlePos()
+function GetReticlePos() -> vector
 ```
 Gets the location on terrain of the player's reticle. 
 
@@ -247,8 +264,8 @@ Must be within smart reticle range, otherwise it will return the last known valu
 
 Additionally, while looking at an object or into the sky it will return the last known value.
 
-```cpp
-void* GetReticleObject()
+```lua
+function GetReticleObject() -> handle
 ```
 Gets the handle of the object under the local user's reticle, as well as the satellite cursor.
     
@@ -256,15 +273,15 @@ Gets the handle of the object under the local user's reticle, as well as the sat
 
 The object must be within smart reticle range in order to be detected.
 
-```cpp
-MAT_3D GetReticleMatrix()
+```lua
+function GetReticleMatrix() -> matrix
 ```
 Gets the transform matrix of the reticle.
 
 # Satellite
 
-```cpp
-bool GetSatState()
+```lua
+function GetSatState() -> bool
 ```
 Gets the satellite state of the local player. See the [satellite enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
 
@@ -272,82 +289,82 @@ Gets the satellite state of the local player. See the [satellite enum](https://g
 
 `0` = disabled
 
-```cpp
-VECTOR_3D GetSatCursorPos()
+```lua
+function GetSatCursorPos() -> vector
 ```
 Gets the current position of the cursor in satellite view.
 
 If satellite is disabled it will return the last known position of the cursor.
 
-```cpp
-VECTOR_3D GetSatCamPos()
+```lua
+function GetSatCamPos() -> vector
 ```
 Gets the current position of the player's camera in satellite view.
 
 The Y coordinate becomes static when you pan the camera, otherwise it follows the player's Y coordinate.
 
-```cpp
-VECTOR_3D GetSatClickPos()
+```lua
+function GetSatClickPos() -> vector
 ```
 Gets the last position the player clicked in satellite view.
 
 Persists after satellite is closed so be sure to handle this case.
 
-```cpp
-float GetSatPanSpeed()
+```lua
+function GetSatPanSpeed() -> number
 ```
 Gets the current pan speed of satellite view.
 
 Default = `1250`
 
-```cpp
-void SetSatPanSpeed(float speed)
+```lua
+function SetSatPanSpeed(speed: number) -> nil
 ```
 
 Sets the current pan speed of satellite view.
 
 Default = `1250`
 
-```cpp
-float GetMinSatZoom()
+```lua
+function GetMinSatZoom() -> number
 ```
 
 Gets the minimum zoom level of satellite view.
 
 Default = `2`
 
-```cpp
-void SetMinSatZoom(float zoom)
+```lua
+function SetMinSatZoom(zoom: number) -> nil
 ```
 
 Sets the minimum zoom level of satellite view.
 
 Default = `2`
 
-```cpp
-float GetMaxSatZoom()
+```lua
+function GetMaxSatZoom() -> number
 ```
 
 Gets the maximum zoom level of satellite view.
 
 Default = `8`
 
-```cpp
-void SetMaxSatZoom(float zoom)
+```lua
+function SetMaxSatZoom(zoom: float) -> nil
 ```
 Sets the maximum zoom level of satellite view.
 
 Default = `8`
 
-```cpp
-float GetSatZoom()
+```lua
+function GetSatZoom() -> number
 ```
 Gets the current zoom level of satellite view.
 
 Default = `4`
 
-```cpp
-void SetSatZoom(float zoom)
+```lua
+function SetSatZoom(zoom: number) -> nil
 ```
 Sets the current zoom level of satellite view.
 
@@ -355,35 +372,35 @@ Make sure to stay within the boundaries defined by min and max zoom, otherwise i
 
 # Steam
 
-```cpp
-string GetSteam64()
+```lua
+function GetSteam64() -> string
 ```
 Gets the Steam 64 ID of the local player.
 
 # Sound Options
 
-```cpp
-int GetMusicVolume()
+```lua
+function GetMusicVolume() -> number
 ```
 Gets the value of the music slider from 0-10.
 
-```cpp
-int GetEffectsVolume()
+```lua
+function GetEffectsVolume() -> number
 ```
 Gets the value of the effects slider from 0-10.
 
-```cpp
-void SetEffectsVolume(int volume)
+```lua
+function SetEffectsVolume(volume: number) -> nil
 ```
 Sets the value of the effects slider from 0-10.
 
-```cpp
-int GetVoiceVolume()
+```lua
+function GetVoiceVolume() -> number
 ```
 Gets the value of the voice slider from 0-10.
 
-```cpp
-void SetVoiceVolume(int volume)
+```lua
+function SetVoiceVolume(volume: number) -> nil
 ```
 Sets the value of the voice slider from 0-10.
 
