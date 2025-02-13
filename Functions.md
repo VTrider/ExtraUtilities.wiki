@@ -6,11 +6,13 @@ function ExampleFunction(parameter: [param type]) -> [return type]
 ```
 # Control Panel
 
+## SelectAdd
 ```lua
 function SelectAdd(h: handle) -> nil
 ```
 Adds the given unit to the local player's selection.
 
+### SelectNone
 ```lua
 function SelectNone() -> nil
 ```
