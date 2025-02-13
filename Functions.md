@@ -6,7 +6,7 @@ function ExampleFunction(parameter: [param type]) -> [return type]
 ```
 # Control Panel
 
-## SelectAdd
+### SelectAdd
 ```lua
 function SelectAdd(h: handle) -> nil
 ```
