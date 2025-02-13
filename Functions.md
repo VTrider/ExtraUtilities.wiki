@@ -255,7 +255,7 @@ function SetReticleRange(range: number) -> nil
 ```
 Sets the current range of the smart cursor.
 
-```cpp
+```lua
 function GetReticlePos() -> vector
 ```
 Gets the location on terrain of the player's reticle. 
