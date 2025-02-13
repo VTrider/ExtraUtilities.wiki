@@ -1,4 +1,4 @@
-This page contains documentation for the primary extra utilities functions.
+This page contains documentation for the primary Extra Utilities functions.
 
 Key:
 ```
