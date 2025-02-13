@@ -1,10 +1,10 @@
-This page contains documentation for the callback functions. Use them the same way you'd use CreateObject()/AddPlayer() etc, define the body in your script to utilize the values.
+This page contains documentation for the Extra Utilities callback functions. Use them the same way you'd use CreateObject()/AddPlayer() etc, define the body in your script to utilize the values.
 
 ***
 
 # BulletHit
 
 ```lua
-function exu.BulletHit(ordnanceODF: string, hitHandle: handle, hitPos: VECTOR_3D) end
+function BulletHit(ordnanceODF: string, hitHandle: handle, hitPos: vector) -> nil
 ```
 This function is called every time Bullet::Hit is called internally, use it to capture the odf of the ordnance, the handle of the target that was hit (if it exists), and the position that was hit. It does not capture bouncing ordnance like MDM mortars and splinters (though it will capture an MDM impacting a ship and the splinter spinner shots), as well as explosion damage. Untested in multiplayer, but will likely fire off one ANY bullet impacts even ones from remote players, so you may have to use a workaround to determine WHO was the shooter.
