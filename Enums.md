@@ -4,6 +4,11 @@ This page details the provided enums with Extra Utilities (symbolic constants to
 
 ```lua
 exu.CAMERA = {
+    -- Camera types (you can use the raw values but it's not recommended)
+    FIRST_PERSON = 0x100, 
+    THIRD_PERSON = 0x101,
+
+    -- View modes
     COCKPIT = 1, -- F1
     NO_COCKPIT = 2, -- F2
     CHASE = 4, -- F3
@@ -23,6 +28,8 @@ exu.CAMERA = {
 
 ```lua
 exu.DEFAULTS = {
+    CAMERA_MIN_ZOOM = 0.99,
+    CAMERA_MAX_ZOOM = 1.6,
     COEFF_BALLISTIC = 4.9,
     GRAVITY_VECTOR = SetVector(0, -9.8, 0),
     RETICLE_RANGE = 200,
