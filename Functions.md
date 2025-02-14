@@ -1,7 +1,7 @@
 This page contains documentation for the primary Extra Utilities functions.
 
 Key:
-```
+```lua
 function ExampleFunction(parameter: [param type]) -> [return type]
 ```
 
