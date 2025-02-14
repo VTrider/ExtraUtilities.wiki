@@ -4,6 +4,53 @@ Key:
 ```
 function ExampleFunction(parameter: [param type]) -> [return type]
 ```
+
+***
+
+# Camera
+
+```lua
+function GetCameraZoom(camera: number) -> number
+```
+Gets the zoom factor of the given camera. See the [camera enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#camera) for options.
+
+```lua
+function SetCameraZoom(camera: number, zoom: number) -> nil
+```
+Sets the zoom factor of the given camera.
+
+Note this will override the min/max zoom until the player tries to zoom with -+.
+
+```lua
+function GetCameraMinZoom() -> number
+```
+Gets the minimum zoom factor for all cameras.
+
+```lua
+function SetCameraMinZoom(zoom: number) -> nil
+```
+Sets the minimum zoom factor for all cameras.
+
+```lua
+function GetCameraMaxZoom() -> number
+```
+Gets the maximum zoom factor for all cameras.
+
+```lua
+function SetCameraMaxZoom(zoom: number) -> nil
+```
+Sets the maximum zoom factor for all cameras.
+
+```lua
+function GetView() -> number
+```
+Gets the current camera view mode. See the [camera enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#camera) for options.
+
+```lua
+function SetView(view: number) -> nil
+```
+Sets the current camera view mode. I highly recommend using the provided constants as opposed to the raw number indices.
+
 # Control Panel
 
 ```lua
@@ -409,53 +456,3 @@ Gets the value of the voice slider from 0-10.
 function SetVoiceVolume(volume: number) -> nil
 ```
 Sets the value of the voice slider from 0-10.
-
-# UNSUPPORTED BEYOND THIS WORK IN PROGRESS
-
-# Camera
-
-```cpp
-float GetZoomFactor(string camera)
-```
-Gets the zoom factor of the given camera.
-
-Both cameras are tied together except for when you are in third person or freecam, then only the global cam will be active.
-
-`'F'` (first person) or `'G'` (global)
-
-```cpp
-void SetZoomFactor(float factor, string camera)
-```
-
-Sets the zoom factor of the given camera.
-
-Note this will override the min/max until the player tries to zoom with -+.
-
-`'F'` (first person) or `'G'` (global)
-
-```cpp
-float GetMinZoomFactor()
-```
-
-Gets the minimum zoom factor for all cameras.
-
-```cpp
-void SetMinZoomFactor(float factor)
-```
-
-Sets the minimum zoom factor for all cameras.
-
-```cpp
-float GetMaxZoomFactor()
-```
-
-Gets the maximum zoom factor for all cameras.
-
-```cpp
-void SetMaxZoomFactor(float factor)
-```
-
-Sets the maximum zoom factor for all cameras.
-
-
-
