@@ -141,16 +141,6 @@ function GetObj(h: handle) -> GameObject*
 Converts a handle into a GameObject* that can be used in patching and debugging.
 
 ```lua
-function GetRadarRange(h: handle) -> number
-```
-Gets the radar range of the given object (if it has a radar).
-
-```lua
-function SetRadarRange(h: handle, range: number) -> nil
-```
-Sets the radar range of the given object.
-
-```lua
 function GetRadarPeriod(h: handle) -> number
 ```
 Gets the radar scan period for the given object (if it has a radar).
@@ -159,6 +149,16 @@ Gets the radar scan period for the given object (if it has a radar).
 function SetRadarPeriod(h: handle, period: number) -> nil
 ```
 Sets the radar scan period for the given object.
+
+```lua
+function GetRadarRange(h: handle) -> number
+```
+Gets the radar range of the given object (if it has a radar).
+
+```lua
+function SetRadarRange(h: handle, range: number) -> nil
+```
+Sets the radar range of the given object.
 
 ```lua
 function GetVelocJam(h: handle) -> number
