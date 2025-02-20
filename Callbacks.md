@@ -1,5 +1,7 @@
 This page contains documentation for the Extra Utilities callback functions. Use them the same way you'd use CreateObject()/AddPlayer() etc, define the body in your script to utilize the values.
 
+Note: Errors inside of a callback function will invoke the lua panic rather than the standard bz error, which will make the game exit, so take care to test incrementally and write solid code to avoid painful debugging.
+
 ***
 
 # BulletHit
