@@ -71,6 +71,16 @@ Sets the local player's selection to the given handle and de-selects everything 
 # Environment
 
 ```lua
+function GetFog() -> Fog
+```
+Returns a table with the current map [fog parameters.](https://github.com/VTrider/ExtraUtilities/wiki/Structs#fog)
+
+```lua
+function SetFog(r: number, g: number, b: number, start: number, ending: number) -> nil
+```
+Sets the current map fog parameters.
+
+```lua
 function GetGravity() -> vector
 ```
 Gets the current value of the gravity velocity vector.
@@ -80,16 +90,6 @@ function SetGravity(x: number, y: number, z: number) -> nil
 function SetGravity(v: vector) -> nil
 ```
 Sets the current gravity velocity vector. This affects all units owned by the local player. Can take either three number parameters or a bz vector userdata.
-
-```lua
-function GetFog() -> Fog
-```
-Returns a table with the current map [fog parameters.](https://github.com/VTrider/ExtraUtilities/wiki/Structs#fog)
-
-```lua
-function SetFog(r: number, g: number, b: number, start: number, ending: number) -> nil
-```
-Sets the current map fog parameters.
 
 ```lua
 function GetSunAmbient() -> Color
@@ -104,19 +104,41 @@ Sets the current map sun ambient parameters.
 # GameObject
 
 ```lua
+function SetAsUser(h: handle) -> nil
+```
+Sets the local player's user ship to the given handle.
+
+```lua
 function GetHandle(obj: GameObject*) -> int
 ```
 Converts a GameObject* into a handle that can be used in lua.
+
+
+```lua
+function SetHeadlightDiffuse(h: handle, r: number, g: number, b: number) -> nil
+```
+Sets the diffuse color of the headlight of the given object (if it exists).
+
+```lua
+function SetHeadlightSpecular(h: handle, r: number, g: number, b: number) -> nil
+```
+Sets the specular color of the headlight of the given object (if it exists).
+
+```lua
+function SetHeadlightRange(h: handle, innerAngle: number, outerAngle: number, falloff: number) -> nil
+```
+Sets the range parameters of the headlight of the given object (if it exists). From the [Ogre documentation](https://ogrecave.github.io/ogre/api/13/class_ogre_1_1_light.html#a8ef06bd9c2e7113461c50c83c5f09fe9): "Sets the range of a spotlight, i.e.
+the angle of the inner and outer cones and the rate of falloff between them." 1.0 falloff is linear, <0 is slower and >0 is faster. Angles measured in radians.
+
+```lua
+function SetHeadlightVisible(visible: bool) -> nil
+```
+Sets whether or not a headlight is visible or hidden.
 
 ```lua
 function GetObj(h: handle) -> GameObject*
 ```
 Converts a handle into a GameObject* that can be used in patching and debugging.
-
-```lua
-function SetAsUser(h: handle) -> nil
-```
-Sets the local player's user ship to the given handle.
 
 ```lua
 function GetRadarRange(h: handle) -> number
@@ -147,27 +169,6 @@ Gets the velocjam value for the given object (in m/s).
 function SetVelocJam(h: handle) -> nil
 ```
 Sets the velocjam value for the given object.
-
-```lua
-function SetHeadlightDiffuse(h: handle, r: number, g: number, b: number) -> nil
-```
-Sets the diffuse color of the headlight of the given object (if it exists).
-
-```lua
-function SetHeadlightSpecular(h: handle, r: number, g: number, b: number) -> nil
-```
-Sets the specular color of the headlight of the given object (if it exists).
-
-```lua
-function SetHeadlightRange(h: handle, innerAngle: number, outerAngle: number, falloff: number) -> nil
-```
-Sets the range parameters of the headlight of the given object (if it exists). From the [Ogre documentation](https://ogrecave.github.io/ogre/api/13/class_ogre_1_1_light.html#a8ef06bd9c2e7113461c50c83c5f09fe9): "Sets the range of a spotlight, i.e.
-the angle of the inner and outer cones and the rate of falloff between them." 1.0 falloff is linear, <0 is slower and >0 is faster. Angles measured in radians.
-
-```lua
-function SetHeadlightVisible(visible: bool) -> nil
-```
-Sets whether or not a headlight is visible or hidden.
 
 # IO
 
@@ -205,26 +206,16 @@ Sets the global ballistic coefficient.
 # OS
 
 ```lua
-function MessageBox(message: string) -> nil
-```
-Displays an application modal windows message box with the given message, useful for debugging.
-
-```lua
 function GetScreenResolution() -> number, number
 ```
 Gets the screen resolution for the local user. First value in the multi-return is the width in pixels, second is the height.
 
+```lua
+function MessageBox(message: string) -> nil
+```
+Displays an application modal windows message box with the given message, useful for debugging.
+
 # Patches
-
-```lua
-function GetShotConvergence() -> bool
-```
-Returns whether or not the hovercraft shot convergence patch is enabled.
-
-```lua
-function SetShotConvergence(enabled: bool) -> nil
-```
-Sets the hovercraft shot convergence patch true or false (default false).
 
 ```lua
 function GetGlobalTurbo() -> bool
@@ -235,6 +226,16 @@ Gets whether or not the global turbo mode patch is enabled (default false).
 function SetGlobalTurbo(state: bool) -> nil
 ```
 Sets the state of the global turbo mode patch.
+
+```lua
+function GetShotConvergence() -> bool
+```
+Returns whether or not the hovercraft shot convergence patch is enabled.
+
+```lua
+function SetShotConvergence(enabled: bool) -> nil
+```
+Sets the hovercraft shot convergence patch true or false (default false).
 
 # Play Option
 
@@ -299,23 +300,9 @@ Sets the current radar state.
 # Reticle
 
 ```lua
-function GetReticleRange() -> float
+function GetReticleMatrix() -> matrix
 ```
-Gets the current range of the smart cursor (default 200m).
-
-```lua
-function SetReticleRange(range: number) -> nil
-```
-Sets the current range of the smart cursor.
-
-```lua
-function GetReticlePos() -> vector
-```
-Gets the location on terrain of the player's reticle. 
-
-Must be within smart reticle range, otherwise it will return the last known value.
-
-Additionally, while looking at an object or into the sky it will return the last known value.
+Gets the transform matrix of the reticle.
 
 ```lua
 function GetReticleObject() -> handle
@@ -327,30 +314,28 @@ Gets the handle of the object under the local user's reticle, as well as the sat
 The object must be within smart reticle range in order to be detected.
 
 ```lua
-function GetReticleMatrix() -> matrix
+function GetReticlePos() -> vector
 ```
-Gets the transform matrix of the reticle.
+Gets the location on terrain of the player's reticle. 
+
+Must be within smart reticle range, otherwise it will return the last known value.
+
+Additionally, while looking at an object or into the sky it will return the last known value.
+
+```lua
+function GetReticleRange() -> float
+```
+Gets the current range of the smart cursor (default 200m).
+
+```lua
+function SetReticleRange(range: number) -> nil
+```
+Sets the current range of the smart cursor.
 
 # Satellite
 
 ```lua
-function GetSatState() -> bool
-```
-Gets the satellite state of the local player. See the [satellite enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
-
-`1` = enabled
-
-`0` = disabled
-
-```lua
-function GetSatCursorPos() -> vector
-```
-Gets the current position of the cursor in satellite view.
-
-If satellite is disabled it will return the last known position of the cursor.
-
-```lua
-function GetSatCamPos() -> vector
+function GetSatCameraPos() -> vector
 ```
 Gets the current position of the player's camera in satellite view.
 
@@ -364,40 +349,15 @@ Gets the last position the player clicked in satellite view.
 Persists after satellite is closed so be sure to handle this case.
 
 ```lua
-function GetSatPanSpeed() -> number
+function GetSatCursorPos() -> vector
 ```
-Gets the current pan speed of satellite view.
+Gets the current position of the cursor in satellite view.
 
-Default = `1250`
-
-```lua
-function SetSatPanSpeed(speed: number) -> nil
-```
-
-Sets the current pan speed of satellite view.
-
-Default = `1250`
-
-```lua
-function GetMinSatZoom() -> number
-```
-
-Gets the minimum zoom level of satellite view.
-
-Default = `2`
-
-```lua
-function SetMinSatZoom(zoom: number) -> nil
-```
-
-Sets the minimum zoom level of satellite view.
-
-Default = `2`
+If satellite is disabled it will return the last known position of the cursor.
 
 ```lua
 function GetMaxSatZoom() -> number
 ```
-
 Gets the maximum zoom level of satellite view.
 
 Default = `8`
@@ -408,6 +368,43 @@ function SetMaxSatZoom(zoom: float) -> nil
 Sets the maximum zoom level of satellite view.
 
 Default = `8`
+
+```lua
+function GetMinSatZoom() -> number
+```
+Gets the minimum zoom level of satellite view.
+
+Default = `2`
+
+```lua
+function SetMinSatZoom(zoom: number) -> nil
+```
+Sets the minimum zoom level of satellite view.
+
+Default = `2`
+
+```lua
+function GetSatPanSpeed() -> number
+```
+Gets the current pan speed of satellite view.
+
+Default = `1250`
+
+```lua
+function SetSatPanSpeed(speed: number) -> nil
+```
+Sets the current pan speed of satellite view.
+
+Default = `1250`
+
+```lua
+function GetSatState() -> bool
+```
+Gets the satellite state of the local player. See the [satellite enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#difficulty) for options.
+
+`1` = enabled
+
+`0` = disabled
 
 ```lua
 function GetSatZoom() -> number
