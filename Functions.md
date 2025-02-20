@@ -10,16 +10,14 @@ function ExampleFunction(parameter: [param type]) -> [return type]
 # Camera
 
 ```lua
-function GetCameraZoom(camera: number) -> number
+function GetCameraMaxZoom() -> number
 ```
-Gets the zoom factor of the given camera. See the [camera enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#camera) for options.
+Gets the maximum zoom factor for all cameras.
 
 ```lua
-function SetCameraZoom(camera: number, zoom: number) -> nil
+function SetCameraMaxZoom(zoom: number) -> nil
 ```
-Sets the zoom factor of the given camera.
-
-Note this will override the min/max zoom until the player tries to zoom with -+.
+Sets the maximum zoom factor for all cameras.
 
 ```lua
 function GetCameraMinZoom() -> number
@@ -32,24 +30,26 @@ function SetCameraMinZoom(zoom: number) -> nil
 Sets the minimum zoom factor for all cameras.
 
 ```lua
-function GetCameraMaxZoom() -> number
-```
-Gets the maximum zoom factor for all cameras.
-
-```lua
-function SetCameraMaxZoom(zoom: number) -> nil
-```
-Sets the maximum zoom factor for all cameras.
-
-```lua
-function GetView() -> number
+function GetCameraView() -> number
 ```
 Gets the current camera view mode. See the [camera enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#camera) for options.
 
 ```lua
-function SetView(view: number) -> nil
+function SetCameraView(view: number) -> nil
 ```
 Sets the current camera view mode. I highly recommend using the provided constants as opposed to the raw number indices.
+
+```lua
+function GetCameraZoom(camera: number) -> number
+```
+Gets the zoom factor of the given camera. See the [camera enum](https://github.com/VTrider/ExtraUtilities/wiki/Enums#camera) for options.
+
+```lua
+function SetCameraZoom(camera: number, zoom: number) -> nil
+```
+Sets the zoom factor of the given camera.
+
+Note this will override the min/max zoom until the player tries to zoom with -+.
 
 # Control Panel
 
