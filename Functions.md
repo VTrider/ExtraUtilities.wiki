@@ -136,6 +136,16 @@ function SetHeadlightVisible(visible: bool) -> nil
 Sets whether or not a headlight is visible or hidden.
 
 ```lua
+function GetMass(h: handle) -> number
+```
+Gets the mass of the given object (most ships default to 1750 KG afaik).
+
+```lua
+function SetMass(h: handle) -> nil
+```
+Sets the mass of the given object. This affects collisions and knockback.
+
+```lua
 function GetObj(h: handle) -> GameObject*
 ```
 Converts a handle into a GameObject* that can be used in patching and debugging.
