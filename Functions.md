@@ -182,6 +182,16 @@ A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilitie
 # Multiplayer
 
 ```lua
+function BuildAsyncObject(...) -> handle
+```
+Functions the same as BuildObject except the resulting object is always asynchronous regardless of hosting status.
+
+```lua
+function BuildSyncObject(...) -> handle
+```
+Functions the same as BuildObject except the resulting object is always synchronized regardless of hosting status.
+
+```lua
 function GetLives() -> number
 ```
 Gets the local player's life count.
@@ -226,6 +236,16 @@ Gets whether or not the global turbo mode patch is enabled (default false).
 function SetGlobalTurbo(state: bool) -> nil
 ```
 Sets the state of the global turbo mode patch.
+
+```lua
+function GetOrdnanceVelocInheritance() -> bool
+```
+Gets the state of the ordnance velocity inheritance patch (see below).
+
+```lua
+function SetOrdnanceVelocInheritance(state: bool) -> nil
+```
+Makes projectiles inherit the velocity of the shooter, and patches the TLI for both the player and AI to account for this, currently does NOT work in multiplayer, and the TLI on mortars is not accurate.
 
 ```lua
 function GetShotConvergence() -> bool
