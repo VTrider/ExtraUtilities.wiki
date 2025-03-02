@@ -386,28 +386,28 @@ Gets the current position of the cursor in satellite view.
 If satellite is disabled it will return the last known position of the cursor.
 
 ```lua
-function GetMaxSatZoom() -> number
+function GetSatMaxZoom() -> number
 ```
 Gets the maximum zoom level of satellite view.
 
 Default = `8`
 
 ```lua
-function SetMaxSatZoom(zoom: float) -> nil
+function SetSatMaxZoom(zoom: float) -> nil
 ```
 Sets the maximum zoom level of satellite view.
 
 Default = `8`
 
 ```lua
-function GetMinSatZoom() -> number
+function GetSatMinZoom() -> number
 ```
 Gets the minimum zoom level of satellite view.
 
 Default = `2`
 
 ```lua
-function SetMinSatZoom(zoom: number) -> nil
+function SetSatMinZoom(zoom: number) -> nil
 ```
 Sets the minimum zoom level of satellite view.
 
