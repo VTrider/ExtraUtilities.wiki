@@ -123,7 +123,7 @@ Returns a table with the current [sun specular parameters.](https://github.com/V
 function SetSunSpecular(r: number, g: number, b: number) -> nil
 function SetSunSpecular(newColor: Color) -> nil
 ```
-Sets the current map sun specularparameters. Can take either three number parameters or a [color table](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color).
+Sets the current map sun specular parameters. Can take either three number parameters or a [color table](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color).
 
 # GameObject
 
