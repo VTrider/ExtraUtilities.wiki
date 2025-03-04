@@ -77,8 +77,9 @@ Returns a table with the current map [fog parameters.](https://github.com/VTride
 
 ```lua
 function SetFog(r: number, g: number, b: number, start: number, ending: number) -> nil
+function SetFog(newFog: Fog) -> nil
 ```
-Sets the current map fog parameters.
+Sets the current map fog parameters. Can take either five number parameters or a [fog table](https://github.com/VTrider/ExtraUtilities/wiki/Structs#fog).
 
 ```lua
 function GetGravity() -> vector
@@ -98,8 +99,31 @@ Returns a table with the current [sun ambient parameters.](https://github.com/VT
 
 ```lua
 function SetSunAmbient(r: number, g: number, b: number) -> nil
+function SetSunAmbient(newColor: Color) -> nil
 ```
-Sets the current map sun ambient parameters.
+Sets the current map sun ambient parameters. Can take either three number parameters or a [color table](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color).
+
+```lua
+function GetSunDiffuse() -> Color
+```
+Returns a table with the current [sun diffuse parameters.](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color)
+
+```lua
+function SetSunDiffuse(r: number, g: number, b: number) -> nil
+function SetSunDiffuse(newColor: Color) -> nil
+```
+Sets the current map sun diffuse parameters. Can take either three number parameters or a [color table](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color).
+
+```lua
+function GetSunSpecular() -> Color
+```
+Returns a table with the current [sun specular parameters.](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color)
+
+```lua
+function SetSunSpecular(r: number, g: number, b: number) -> nil
+function SetSunSpecular(newColor: Color) -> nil
+```
+Sets the current map sun specularparameters. Can take either three number parameters or a [color table](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color).
 
 # GameObject
 
