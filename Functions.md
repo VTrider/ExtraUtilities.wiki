@@ -235,6 +235,11 @@ function SetLives(lives: number) -> nil
 ```
 Sets the local player's life count.
 
+```lua
+function GetMyNetID() -> number
+```
+Gets the net ID of the local player (the parameter that would appear in CreatePlayer())
+
 # Ordnance
 
 ```lua
