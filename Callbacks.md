@@ -4,6 +4,13 @@ Note: Errors inside of a callback function will invoke the lua panic rather than
 
 ***
 
+# AddScrap
+
+```lua
+function AddScrap(team: number, amount: number) -> nil
+```
+This function is called every time Team::AddScrap is called internally, it captures the team number of the operation as well as the integer amount of scrap. This is called any time the scrap counter changes, so this includes scavenger dropoff, building units, as well as cancelling units mid-build which will refund their scrap. Spending scrap will simply pass in a negative amount.
+
 # BulletHit
 
 ```lua
