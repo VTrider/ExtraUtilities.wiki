@@ -267,6 +267,11 @@ Displays an application modal windows message box with the given message, useful
 # Patches
 
 ```lua
+function AddScrapSilent(team, amount) -> number
+```
+Wrapper for AddScrap that does not trigger the exu.AddScrap callback.
+
+```lua
 function GetGlobalTurbo() -> bool
 ```
 Gets whether or not the global turbo mode patch is enabled (default false).
