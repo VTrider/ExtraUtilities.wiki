@@ -233,12 +233,22 @@ Gets the local player's life count.
 ```lua
 function SetLives(lives: number) -> nil
 ```
-Sets the local player's life count.
+Sets the local player's life count. This must be called during or after Start(), otherwise lives are not initialized in the map yet.
 
 ```lua
 function GetMyNetID() -> number
 ```
 Gets the net ID of the local player (the parameter that would appear in CreatePlayer())
+
+```lua
+function GetShowScoreboard() -> bool
+```
+Gets if the multiplayer scoreboard is visible.
+
+```lua
+function SetShowScoreboard(state: bool) -> nil
+```
+Sets the state of the multiplayer scoreboard. (Default toggle key `M`).
 
 # Ordnance
 
