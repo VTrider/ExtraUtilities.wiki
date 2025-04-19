@@ -10,9 +10,14 @@ function ExampleFunction(parameter: [param type]) -> [return type]
 # Camera
 
 ```lua
-function GetCameraMatrix() -> matrix
+function GetCameraTransformMatrix() -> matrix
 ```
 Gets the transform matrix of the current camera.
+
+```lua
+function GetCameraViewMatrix() -> matrix
+```
+Gets the view matrix of the current camera.
 
 ```lua
 function GetCameraMaxZoom() -> number
