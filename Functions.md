@@ -143,6 +143,11 @@ function SetAsUser(h: handle) -> nil
 Sets the local player's user ship to the given handle.
 
 ```lua
+function IsCommTowerPowered(h: handle) -> boolean
+```
+Gets if the given comm tower is powered or not, throws an error if the handle is not a comm tower.
+
+```lua
 function GetHandle(obj: GameObject*) -> int
 ```
 Converts a GameObject* into a handle that can be used in lua.
@@ -259,6 +264,11 @@ Gets if the multiplayer scoreboard is visible.
 function SetShowScoreboard(state: bool) -> nil
 ```
 Sets the state of the multiplayer scoreboard. (Default toggle key `M`).
+
+```lua
+function DisableStartingRecycler() -> nil
+```
+Prevents the starting recycler from spawning in strategy and MPI missions. CALL LOOSE IN THE SCRIPT PRE-START!
 
 # Ordnance
 
