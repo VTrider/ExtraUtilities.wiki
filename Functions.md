@@ -554,3 +554,25 @@ Gets the value of the voice slider from 0-10.
 function SetVoiceVolume(volume: number) -> nil
 ```
 Sets the value of the voice slider from 0-10.
+
+# Stock Extensions
+
+```lua
+function DoString(code: tostring) -> nil
+```
+Interprets the given string as lua code and executes it.
+
+```lua
+function MatrixInverse(mat: matrix) -> matrix
+```
+Returns the inverse of the given matrix.
+
+```lua
+function ScreenToWorld(screenX: integer, screenY: integer) -> vector
+```
+Transforms the given screen coordinates in pixels to a position in the world. Returns a unit vector that originates at your camera and points into the world in the direction that matches the position of the given coordinates on screen.
+
+```lua
+function VectorUnrotate(v: vector, perspectiveMat: matrix) -> vector
+```
+Unrotates the given vector by the given perspective matrix.
