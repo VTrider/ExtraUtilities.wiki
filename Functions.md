@@ -10,6 +10,13 @@ function ExampleFunction(parameter: [param type]) -> [return type]
 # Camera
 
 ```lua
+function GetCameraOrigins() -> table
+```
+Gets the values of the camera origins that can be useful for computing
+perspective transformations. See the table [here](https://github.com/VTrider/ExtraUtilities/wiki/Structs#camera-origins).
+
+
+```lua
 function GetCameraTransformMatrix() -> matrix
 ```
 Gets the transform matrix of the current camera.
