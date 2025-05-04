@@ -9,6 +9,8 @@ function ExampleFunction(parameter: [param type]) -> [return type]
 
 # Camera
 
+These are functions related to the camera in game and it's attributes.
+
 ```lua
 function GetCameraOrigins() -> table
 ```
@@ -70,6 +72,8 @@ Note this will override the min/max zoom until the player tries to zoom with -+.
 
 # Control Panel
 
+These functions control the selection that is handled through the control panel.
+
 ```lua
 function SelectAdd(h: handle) -> nil
 ```
@@ -86,6 +90,8 @@ function SelectOne(h: handle) -> nil
 Sets the local player's selection to the given handle and de-selects everything else.
 
 # Environment
+
+These functions can query and modify attributes about the environment like gravity and lighting.
 
 ```lua
 function GetFog() -> Fog
@@ -143,6 +149,8 @@ function SetSunSpecular(newColor: Color) -> nil
 Sets the current map sun specular parameters. Can take either three number parameters or a [color table](https://github.com/VTrider/ExtraUtilities/wiki/Structs#color).
 
 # GameObject
+
+These functions act on game objects (handles) to query and modify various attributes.
 
 ```lua
 function SetAsUser(h: handle) -> nil
@@ -228,6 +236,8 @@ Sets the velocjam value for the given object.
 
 # IO
 
+These functions handle input/output that the stock game doesn't provide.
+
 ```lua
 function GetGameKey(key: string) -> bool
 ```
@@ -236,6 +246,8 @@ Gets whether or not a key is held.
 A full list of keys can be found [here](https://github.com/VTrider/ExtraUtilities/wiki/GetGameKey()-Keycodes).
 
 # Multiplayer
+
+These functions work exclusively in multiplayer to help with various things.
 
 ```lua
 function BuildAsyncObject(...) -> handle
@@ -279,6 +291,8 @@ Prevents the starting recycler from spawning in strategy and MPI missions. CALL 
 
 # Ordnance
 
+These functions modify the behavior of ordnance.
+
 ```lua
 function GetCoeffBallistic() -> number
 ```
@@ -291,6 +305,8 @@ Sets the global ballistic coefficient. Multiplayer note: must be manually synced
 
 # OS
 
+These functions can get various information from the operating system (windows only).
+
 ```lua
 function GetScreenResolution() -> number, number
 ```
@@ -302,6 +318,8 @@ function MessageBox(message: string) -> nil
 Displays an application modal windows message box with the given message, useful for debugging.
 
 # Patches
+
+These functions control various patches to modify game behavior.
 
 ```lua
 function AddScrapSilent(team, amount) -> number
@@ -339,6 +357,8 @@ function SetShotConvergence(enabled: bool) -> nil
 Sets the hovercraft shot convergence patch true or false (default false).
 
 # Play Option
+
+These functions query and modify certain options in the stock options menu.
 
 Reminder, just because you _can_ change these settings via script doesn't mean you _should_ - these have accessibility implications and forcing TLI off for example can make the game frustrating to play.
 
@@ -386,6 +406,8 @@ Sets the local player's reverse mouse setting.
 
 # Radar
 
+These functions can query and modify the in game radar.
+
 ```lua
 function GetRadarState() -> number
 ```
@@ -399,6 +421,8 @@ function SetRadarState(state: number) -> nil
 Sets the current radar state.
 
 # Reticle
+
+These functions can query various information about the smart reticle.
 
 ```lua
 function GetReticleMatrix() -> matrix
@@ -434,6 +458,8 @@ function SetReticleRange(range: number) -> nil
 Sets the current range of the smart cursor.
 
 # Satellite
+
+These functions can query various information about the satellite view.
 
 ```lua
 function GetSatCameraPos() -> vector
@@ -523,12 +549,16 @@ Make sure to stay within the boundaries defined by min and max zoom, otherwise i
 
 # Steam
 
+This function can get information from steam.
+
 ```lua
 function GetSteam64() -> string
 ```
 Gets the Steam 64 ID of the local player.
 
 # Sound Options
+
+These functions can query information about the stock sound bar settings.
 
 ```lua
 function GetMusicVolume() -> number
@@ -556,6 +586,8 @@ function SetVoiceVolume(volume: number) -> nil
 Sets the value of the voice slider from 0-10.
 
 # Stock Extensions
+
+These functions are either existing in game but unbound in stock lua, or are in stock lua but were removed.
 
 ```lua
 function DoString(code: tostring) -> nil
