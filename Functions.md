@@ -234,6 +234,23 @@ function SetVelocJam(h: handle) -> nil
 ```
 Sets the velocjam value for the given object.
 
+# Graphics Options
+
+```lua
+function GetFullscreen() -> bool
+```
+Gets if the game is currently in fullscreen.
+
+```lua
+function GetGameResolution() -> integer, integer
+```
+Gets the actual resolution of the game, returns two values for X and Y pixel count.
+
+```lua
+function GetUIScaling() -> integer
+```
+Gets the current UI scaling factor (1, 2, 3, etc).
+
 # IO
 
 These functions handle input/output that the stock game doesn't provide.
