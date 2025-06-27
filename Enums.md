@@ -67,6 +67,18 @@ exu.OGRE = {
 }
 ```
 
+# Ordnance
+
+```lua
+exu.ORDNANCE = {
+    ODF = 0,
+    TRANSFORM = 1,
+    INIT_TRANSFORM = 2,
+    OWNER = 3,
+    INIT_TIME = 4,
+}
+```
+
 # Radar
 
 ```lua
