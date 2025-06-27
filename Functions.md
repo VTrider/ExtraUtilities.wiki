@@ -311,6 +311,17 @@ Prevents the starting recycler from spawning in strategy and MPI missions. CALL 
 These functions modify the behavior of ordnance.
 
 ```lua
+function BuildOrdnance(odf: string, transform: matrix, owner: handle) -> Ordnance*
+```
+Builds an ordnance of the given odf (omit the .odf extension like with BuildObject) at the given transform matrix. You must also provide an owner handle since the game appears to require this. Passing in GetPlayerHandle() should be sufficient unless you want to utilize the ownership for something else. Returns a handle to the ordnance object that can be used in GetOrdnanceAttribute(). Ordnances are short lived, DO NOT access this value for longer than it's lifespan. If you need to hold on to a handle you should verify it still exists by checking current time minus it's init time (from GetOrdnanceAttribute) is less than the lifespan defined in the odf. You can also use the exu.BulletHit callback to detect if the value is no longer valid, however this does not account for ordnance despawning or being destroyed through other means.
+
+```lua
+function GetOrdnanceAttribute(ordnanceHandle: Ordnance*, attribute: AttributeCode) -> any
+```
+Queries an ordnance handle for certain values. See the valid [attribute codes](https://github.com/VTrider/ExtraUtilities/wiki/Enums#ordnance).
+
+
+```lua
 function GetCoeffBallistic() -> number
 ```
 Gets the global ballistic coefficient (how much mortars drop, default 4.9f).
