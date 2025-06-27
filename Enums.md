@@ -71,11 +71,11 @@ exu.OGRE = {
 
 ```lua
 exu.ORDNANCE = {
-    ODF = 0,
-    TRANSFORM = 1,
-    INIT_TRANSFORM = 2,
-    OWNER = 3,
-    INIT_TIME = 4,
+    ODF: string = 0,            -- The odf that corresponds to the ordnance
+    TRANSFORM: matrix = 1,      -- The current transform of the ordnance
+    INIT_TRANSFORM: matrix = 2, -- The initial transform of the ordnance when it was spawned/shot
+    OWNER: handle = 3,          -- The handle of the ordnance's owner (usually who shot it unless it's been spawned manually, then it could be anything)
+    INIT_TIME: number = 4,      -- The time that the ordnance was spawned/shot
 }
 ```
 
