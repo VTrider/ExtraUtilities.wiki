@@ -315,6 +315,9 @@ function BuildOrdnance(odf: string, transform: matrix, owner: handle) -> Ordnanc
 ```
 Builds an ordnance of the given odf (omit the .odf extension like with BuildObject) at the given transform matrix. You must also provide an owner handle since the game appears to require this. Passing in GetPlayerHandle() should be sufficient unless you want to utilize the ownership for something else. Returns a handle to the ordnance object that can be used in GetOrdnanceAttribute(). Ordnances are short lived, DO NOT access this value for longer than it's lifespan. If you need to hold on to a handle you should verify it still exists by checking current time minus it's init time (from GetOrdnanceAttribute) is less than the lifespan defined in the odf. You can also use the exu.BulletHit callback to detect if the value is no longer valid, however this does not account for ordnance despawning or being destroyed through other means.
 
+Multiplayer Note:
+You should not Send() another player a local ordnance handle, they are likely client side and I haven't rigorously tested it in MP.
+
 ```lua
 function GetOrdnanceAttribute(ordnanceHandle: Ordnance*, attribute: AttributeCode) -> any
 ```
