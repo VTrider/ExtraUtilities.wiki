@@ -4,7 +4,7 @@ This page details the provided enums with Extra Utilities (symbolic constants to
 
 ```lua
 exu.CAMERA = {
-    -- Camera types (you can use the raw values but it's not recommended)
+    -- Camera types: DO NOT USE THE RAW VALUES, do `exu.SetView(exu.CAMERA.NO_HUD)` for example, or your code will be unreadable
     FIRST_PERSON = 0x100, 
     THIRD_PERSON = 0x101,
 
