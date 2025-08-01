@@ -1,10 +1,12 @@
 This page details the provided enums with Extra Utilities (symbolic constants to be used with certain functions to make the code clearer)
 
+DO NOT USE THE RAW VALUES, your code will be unreadable, they are only here for transparency
+
 # Camera
 
 ```lua
 exu.CAMERA = {
-    -- Camera types: DO NOT USE THE RAW VALUES, do `exu.SetView(exu.CAMERA.NO_HUD)` for example, or your code will be unreadable
+    -- Camera types
     FIRST_PERSON = 0x100, 
     THIRD_PERSON = 0x101,
 
