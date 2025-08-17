@@ -368,6 +368,16 @@ function SetGlobalTurbo(state: bool) -> nil
 Sets the state of the global turbo mode patch.
 
 ```lua
+function GetUnitTurbo(h: handle) -> bool
+```
+Gets whether a unit has turbo enabled (off by default).
+
+```lua
+function SetUnitTurbo(h: handle, state: bool) -> nil
+```
+Sets turbo for an individual unit that overrides the global setting.
+
+```lua
 function GetOrdnanceVelocInheritance() -> bool
 ```
 Gets the state of the ordnance velocity inheritance patch (see below).
