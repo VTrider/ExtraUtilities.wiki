@@ -646,6 +646,6 @@ function ScreenToWorld(screenX: integer, screenY: integer) -> vector
 Transforms the given screen coordinates in pixels to a position in the world. Returns a unit vector that originates at your camera and points into the world in the direction that matches the position of the given coordinates on screen. Note that if you want something to appear at a consistent place on the screen regardless of resolution, you should use a ratio of the current resolution like (currentScreenWidth * 0.5) rather than a hardcoded pixel value.
 
 ```lua
-function VectorUnrotate(v: vector, perspectiveMat: matrix) -> vector
+function VectorUnrotate(v: vector, m: matrix) -> vector
 ```
-Unrotates the given vector by the given perspective matrix.
+Transforms the given vector by the inverse of the matrix. Equivalent to $v m^{-1}$ with BZ row vector matrices.
