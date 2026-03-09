@@ -10,7 +10,3 @@
 ## How to use
 
 The .dll file is used as a standard lua module, simply call require() in your script after setting your package.cpath and assign the library to a local variable to access the provided functions. All that's required is some familiarity with lua and the bz standard library. Check out some [examples](https://github.com/VTrider/ExtraUtilities/tree/main/examples) for inspiration!
-
-## Performance
-
-Fast as fk! Most functions have been profiled and have less than 0.5μs of runtime. You should have enough headroom for 500-1000 calls per frame with the most intensive functions (returning vectors/tables/matrices).
